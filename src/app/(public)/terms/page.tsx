@@ -1,31 +1,13 @@
-"use client"
-
-import { useAgency } from "@/components/providers/agency-provider"
-import { BRAND_NAME } from "@/lib/brand"
-import { Navbar } from "@/components/landing/navbar"
+import type { Metadata } from "next"
 import { Footer } from "@/components/landing/footer"
+import { Navbar } from "@/components/landing/navbar"
+import { LegalDocument } from "@/components/legal/legal-document"
 
-export default function TermsPage() {
-  const { terms_conditions } = useAgency()
+export const metadata: Metadata = {
+  title: "Terms and Conditions | HEMBOX Tech",
+  description: "Terms governing HEMBOX Tech websites, projects, hosting, domains and technology services.",
+}
 
-  return (
-    <div className="min-h-screen bg-white">
-      <Navbar />
-      <main className="pt-32 pb-24">
-        <div className="max-w-[800px] mx-auto px-6">
-          <h1 className="text-4xl font-black text-navy mb-8">Terms & Conditions</h1>
-          <div className="prose prose-slate max-w-none">
-            {terms_conditions ? (
-              <div className="whitespace-pre-wrap text-gray-600 leading-relaxed">
-                {terms_conditions}
-              </div>
-            ) : (
-              <p className="text-gray-500 italic">Terms and conditions for {BRAND_NAME} are being updated.</p>
-            )}
-          </div>
-        </div>
-      </main>
-      <Footer />
-    </div>
-  )
+export default async function TermsPage() {
+  return <div className="min-h-screen bg-white"><Navbar /><main><LegalDocument fileName="terms-and-conditions.md" /></main><Footer /></div>
 }

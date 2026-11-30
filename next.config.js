@@ -11,6 +11,10 @@ const nextConfig = {
       },
     ],
   },
+  outputFileTracingIncludes: {
+    "/terms": ["./docs/legal/terms-and-conditions.md"],
+    "/privacy": ["./docs/legal/privacy-policy.md"],
+  },
   experimental: {
     serverActions: {
       bodySizeLimit: '10mb',

@@ -1,6 +1,6 @@
 "use client"
 
-import { BRAND_NAME } from "@/lib/brand"
+import { BRAND_NAME, LEGAL_ENTITY_NAME } from "@/lib/brand"
 
 export function Footer() {
   const year = new Date().getFullYear()
@@ -17,7 +17,7 @@ export function Footer() {
             </div>
             <span className="font-bold tracking-tight text-navy">{BRAND_NAME}</span>
           </div>
-          <p className="text-gray-500 text-sm">© {year} {BRAND_NAME}. All rights reserved.</p>
+          <p className="text-gray-500 text-sm">© {year} {LEGAL_ENTITY_NAME}. All rights reserved.</p>
           <div className="flex gap-8">
             <a href="/about" className="text-sm text-gray-500 hover:text-navy transition">About</a>
             <a href="/domains" className="text-sm text-gray-500 hover:text-navy transition">Domains</a>
