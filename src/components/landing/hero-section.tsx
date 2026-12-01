@@ -67,10 +67,10 @@ export function HeroSection() {
 
           <div className="mt-9 flex flex-col sm:flex-row gap-3">
             <Button
-              onClick={openMockupModal}
+              onClick={() => openMockupModal("contact")}
               className="btn-shine group relative h-[52px] px-7 rounded-full bg-coral text-white font-semibold text-[15.5px] shadow-[0_8px_24px_rgba(255,90,95,0.3)] hover:shadow-[0_12px_32px_rgba(255,90,95,0.4)] hover:translate-y-[-1px] active:translate-y-[0px] transition-all flex items-center justify-center gap-2"
             >
-              Get a Free Mockup
+              Get started
               <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition" />
             </Button>
             <Link

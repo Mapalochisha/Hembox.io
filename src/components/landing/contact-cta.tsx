@@ -110,19 +110,19 @@ export function ContactCTA() {
             </div>
 
             <div className="bg-white/5 backdrop-blur-md rounded-[28px] sm:rounded-[32px] p-6 sm:p-8 border border-white/10 w-full">
-              <h4 className="text-[18px] sm:text-[20px] font-bold text-white mb-2">Get a free mockup</h4>
-              <p className="text-gray-400 text-[13px] sm:text-[14px] mb-8">We&apos;ll design a custom homepage for your brand in under 24 hours. No strings attached.</p>
+              <h4 className="text-[18px] sm:text-[20px] font-bold text-white mb-2">Start a project</h4>
+              <p className="text-gray-400 text-[13px] sm:text-[14px] mb-8">Tell us what you&apos;re looking to build. We&apos;ll help you work out the right next step.</p>
 
               <Button
-                onClick={openMockupModal}
+                onClick={() => openMockupModal("contact")}
                 className="w-full h-12 sm:h-14 rounded-xl sm:rounded-2xl bg-teal text-navy font-bold text-[15px] sm:text-[16px] hover:bg-teal/90 transition flex items-center justify-center gap-3"
               >
-                Claim Your Free Mockup
+                Get started
                 <ArrowRight className="w-5 h-5" />
               </Button>
 
               <p className="text-[11px] sm:text-[12px] text-center text-gray-500 mt-6 leading-relaxed">
-                Built for startups, e-commerce brands, and professional services.
+Share your requirements and let&apos;s get your project moving.
               </p>
             </div>
           </div>

@@ -139,7 +139,6 @@ export function ServicesSection() {
               <Link key={service.id} href={`/services/${slug}`} className="group p-8 rounded-[32px] bg-white border border-black/5 hover:border-teal/20 hover:shadow-xl hover:shadow-teal/5 transition-all duration-300 block focus:outline-none focus:ring-2 focus:ring-teal/50">
                 <div className="flex items-start justify-between gap-4">
                   <div className="w-14 h-14 rounded-2xl bg-teal/10 text-teal grid place-items-center mb-6 group-hover:scale-110 transition-transform"><Icon className="w-7 h-7" /></div>
-                  <ArrowRight className="w-5 h-5 text-gray-300 group-hover:text-teal group-hover:translate-x-1 transition-all mt-2" />
                 </div>
                 <h4 className="text-[20px] font-bold text-navy mb-3 group-hover:text-teal transition-colors">{service.title}</h4>
                 <p className="text-gray-600 leading-relaxed text-[15px]">{service.description}</p>
