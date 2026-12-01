@@ -109,7 +109,3 @@ We may update this Policy when our services, suppliers, data practices or legal 
 **Hembox Technologies (HEMBOX Tech)**  
 Email: [support@hembox.tech](mailto:support@hembox.tech)  
 Website: [https://hembox.tech](https://hembox.tech)
-
----
-
-*This Policy describes HEMBOX Technologies' intended privacy practices. It should be checked against actual systems, suppliers, registrations and data flows before final approval.*

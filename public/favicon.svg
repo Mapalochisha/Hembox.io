@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="500" height="500" viewBox="0 0 500 500" role="img" aria-label="Hembox Tech icon">
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600" role="img" aria-label="Hembox Tech icon">
   <title>Hembox Tech icon</title>
-  <rect width="500" height="500" rx="50" fill="#FFFFFF"/>
-  <g fill="#10233F" fill-rule="evenodd">
+  <rect width="600" height="600" rx="60" fill="#FFFFFF"/>
+  <g transform="translate(50 50)" fill="#10233F" fill-rule="evenodd">
     <path id="top-band-and-H" d="
       M 0 310
       L 0 50

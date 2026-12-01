@@ -151,7 +151,3 @@ If a provision is unenforceable, it will be modified to the minimum extent neces
 **Hembox Technologies (HEMBOX Tech)**  
 Email: [support@hembox.tech](mailto:support@hembox.tech)  
 Website: [https://hembox.tech](https://hembox.tech)
-
----
-
-*These Terms are published as Hembox Technologies' current commercial terms and should be reviewed by a Zambian legal professional. Mandatory statutory rights remain unaffected.*
