@@ -5,7 +5,7 @@ import { LegalDocument } from "@/components/legal/legal-document"
 
 export const metadata: Metadata = {
   title: "Terms and Conditions | HEMBOX Tech",
-  description: "Terms governing HEMBOX Tech websites, projects, hosting, domains and technology services.",
+  description: "Read the terms that apply when you use HEMBOX Tech websites, order services, register domains or work with us on a digital project.",
 }
 
 export default async function TermsPage() {

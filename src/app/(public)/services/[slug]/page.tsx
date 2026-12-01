@@ -1,3 +1,4 @@
+import type { Metadata } from "next"
 import Link from "next/link"
 import { notFound, redirect } from "next/navigation"
 import { ArrowLeft, ArrowRight, CheckCircle2, ChevronDown, Layers3 } from "lucide-react"
@@ -95,6 +96,19 @@ function FamilyPage({ service, solutions }: { service: any; solutions: any[] }) 
       <MockupModal />
     </div>
   )
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params
+  if (slug === "sme-website-starter" || slug === "sme-website-professional") {
+    return { title: "SME Website Design | HEMBOX Tech", description: "Get a professional website for your small business with HEMBOX Tech. Compare website options, review what is included and request a project." }
+  }
+  const supabase = await createClient()
+  const { data } = await supabase.from("services").select("title,description,long_description,page_type").eq("slug", slug).eq("status", "active").maybeSingle()
+  if (!data) return { title: "Digital Services | HEMBOX Tech", description: "Explore website, branding and digital product services from HEMBOX Tech." }
+  const raw = data.long_description || data.description || (data.page_type === "family" ? `Explore ${data.title} services and offerings from HEMBOX Tech.` : `${data.title} from HEMBOX Tech.`)
+  const description = raw.replace(/\s+/g, " ").trim()
+  return { title: `${data.title} | HEMBOX Tech`, description: description.length > 160 ? `${description.slice(0, 157).replace(/\s+\S*$/, "")}...` : description }
 }
 
 export default async function ServicePage({ params }: { params: Promise<{ slug: string }> }) {

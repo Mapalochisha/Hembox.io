@@ -5,7 +5,7 @@ import { LegalDocument } from "@/components/legal/legal-document"
 
 export const metadata: Metadata = {
   title: "Privacy Policy | HEMBOX Tech",
-  description: "How HEMBOX Tech collects, uses, shares and protects personal data.",
+  description: "Learn what personal information HEMBOX Tech collects, why we use it, when it may be shared and how we protect your privacy.",
 }
 
 export default async function PrivacyPage() {
