@@ -8,6 +8,7 @@ import { useToast } from "@/hooks/use-toast"
 import { useAgency } from "@/components/providers/agency-provider"
 import { BRAND_NAME } from "@/lib/brand"
 import { X, ArrowRight, Loader2, Mail, Phone, MessageCircle } from "lucide-react"
+import { BrandMark } from "@/components/brand/brand-mark"
 
 type InquiryType = "mockup" | "quote" | "pricing" | "contact"
 export type InquiryContext = { product?: string; service?: string; serviceId?: string; packageId?: string; packageName?: string; priceSnapshot?: string }
@@ -122,11 +123,7 @@ export function MockupModal() {
             <div className="bg-white rounded-[23px] p-8">
               <div className="flex items-start justify-between mb-6">
                 <div>
-                  <div className="w-11 h-11 rounded-2xl bg-navy grid place-items-center mb-3">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-                      <path d="M4 4h7v7H4zM13 4h7v4h-7zM4 13h4v7H4zM13 11h7v9h-7z" fill="white"/>
-                    </svg>
-                  </div>
+                  <BrandMark size={44} className="rounded-2xl mb-3" />
                   <h3 className="text-[22px] font-bold tracking-tight">{title}</h3>
                   <p className="text-[14px] text-gray-600 mt-1">{description}</p>
                 </div>

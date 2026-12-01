@@ -2,6 +2,7 @@
 
 import Link from "next/link"
 import { BRAND_NAME } from "@/lib/brand"
+import { BrandMark } from "@/components/brand/brand-mark"
 import { usePathname } from "next/navigation"
 import { cn } from "@/lib/utils"
 import {
@@ -254,11 +255,7 @@ export function Sidebar() {
             isCollapsed ? "pl-0" : "pl-2"
           )}
         >
-          <div className="w-8 h-8 rounded-lg bg-teal flex items-center justify-center shrink-0">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-              <path d="M4 4h7v7H4zM13 4h7v4h-7zM4 13h4v7H4zM13 11h7v9h-7z" fill="#0F172A" />
-            </svg>
-          </div>
+          <BrandMark size={32} className="rounded-lg" />
           {!isCollapsed && (
             <span className="text-[17px] font-bold text-white tracking-tight whitespace-nowrap">
               {BRAND_NAME}
