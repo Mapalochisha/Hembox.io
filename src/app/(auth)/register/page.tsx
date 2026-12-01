@@ -2,7 +2,7 @@ import { RegisterForm } from "@/components/auth/register-form"
 import { GoogleAuthButton } from "@/components/auth/google-auth"
 import Link from "next/link"
 import { BRAND_NAME } from "@/lib/brand"
-import { BrandMark } from "@/components/brand/brand-mark"
+import { BrandLogo } from "@/components/brand/brand-logo"
 
 export default function RegisterPage() {
   return (
@@ -10,8 +10,7 @@ export default function RegisterPage() {
       <div className="w-full max-w-md">
         <div className="text-center mb-8">
           <Link href="/" className="inline-flex items-center gap-2.5 group mb-6">
-            <BrandMark size={36} className="rounded-xl transition group-hover:scale-105" />
-            <span className="text-[19px] font-[800] tracking-tight">{BRAND_NAME}</span>
+            <BrandLogo className="h-9 w-[190px]" />
           </Link>
           <h1 className="text-2xl font-bold tracking-tight">Create account</h1>
           <p className="text-gray-600 mt-1">Get started with {BRAND_NAME}</p>

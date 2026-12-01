@@ -3,6 +3,7 @@
 import { useState } from "react"
 import Link from "next/link"
 import { BRAND_NAME } from "@/lib/brand"
+import { BrandLogo } from "@/components/brand/brand-logo"
 import { useAuth } from "@/components/providers/auth-provider"
 import {
   DropdownMenu,
@@ -29,20 +30,7 @@ export function Navbar() {
             onClick={closeMobileMenu}
             className="group inline-flex shrink-0 items-center"
           >
-            <span
-              aria-hidden="true"
-              className="h-7 w-[158px] shrink-0 bg-navy transition-colors duration-200 group-hover:bg-gradient-to-r group-hover:from-teal group-hover:to-coral sm:h-9 sm:w-[203px]"
-              style={{
-                maskImage: "url('/hembox-logo.svg')",
-                maskRepeat: "no-repeat",
-                maskPosition: "left center",
-                maskSize: "contain",
-                WebkitMaskImage: "url('/hembox-logo.svg')",
-                WebkitMaskRepeat: "no-repeat",
-                WebkitMaskPosition: "left center",
-                WebkitMaskSize: "contain",
-              }}
-            />
+            <BrandLogo className="h-7 w-[158px] sm:h-9 sm:w-[203px]" />
           </Link>
 
           <nav aria-label="Main navigation" className="ml-auto mr-8 hidden items-center justify-end gap-8 md:flex">

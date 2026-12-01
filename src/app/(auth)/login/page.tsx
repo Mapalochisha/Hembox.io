@@ -3,8 +3,7 @@ import { GoogleAuthButton } from "@/components/auth/google-auth"
 import { PhoneAuthForm } from "@/components/auth/phone-auth"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import Link from "next/link"
-import { BRAND_NAME } from "@/lib/brand"
-import { BrandMark } from "@/components/brand/brand-mark"
+import { BrandLogo } from "@/components/brand/brand-logo"
 
 export default function LoginPage() {
   return (
@@ -12,8 +11,7 @@ export default function LoginPage() {
       <div className="w-full max-w-md">
         <div className="text-center mb-8">
           <Link href="/" className="inline-flex items-center gap-2.5 group mb-6">
-            <BrandMark size={36} className="rounded-xl transition group-hover:scale-105" />
-            <span className="text-[19px] font-[800] tracking-tight">{BRAND_NAME}</span>
+            <BrandLogo className="h-9 w-[190px]" />
           </Link>
           <h1 className="text-2xl font-bold tracking-tight">Welcome back</h1>
           <p className="text-gray-600 mt-1">Sign in to your account</p>

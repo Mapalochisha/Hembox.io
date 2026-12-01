@@ -1,8 +1,7 @@
 "use client"
 
 import Link from "next/link"
-import { BRAND_NAME } from "@/lib/brand"
-import { BrandMark } from "@/components/brand/brand-mark"
+import { BrandLogo } from "@/components/brand/brand-logo"
 import { usePathname } from "next/navigation"
 import { cn } from "@/lib/utils"
 import {
@@ -245,45 +244,18 @@ export function Sidebar() {
       <div
         className={cn(
           "h-[72px] flex items-center border-b border-white/5 shrink-0 transition-all duration-300",
-          isCollapsed ? "justify-center px-0" : "justify-between px-4"
+          "justify-center px-3"
         )}
       >
         <Link
           href="/"
-          className={cn(
-            "flex items-center gap-3 group transition-all duration-300",
-            isCollapsed ? "pl-0" : "pl-2"
-          )}
+          onClick={() => { if (isCollapsed) toggleSidebar() }}
+          aria-label="HEMBOX Tech home"
+          className="group flex h-full w-full items-center justify-center"
         >
-          <BrandMark size={32} className="rounded-lg" />
-          {!isCollapsed && (
-            <span className="text-[17px] font-bold text-white tracking-tight whitespace-nowrap">
-              {BRAND_NAME}
-            </span>
-          )}
+          <BrandLogo variant={isCollapsed ? "mark" : "wordmark"} className={cn("bg-white group-hover:bg-gradient-to-r group-hover:from-teal group-hover:to-coral", isCollapsed ? "h-10 w-10" : "h-9 w-[190px]")} />
         </Link>
-
-        {!isCollapsed && (
-          <button
-            onClick={toggleSidebar}
-            className="h-9 w-9 rounded-lg bg-white/5 flex items-center justify-center text-gray-400 hover:text-white hover:bg-white/10 transition-all shrink-0"
-          >
-            <PanelLeftClose className="w-5 h-5" />
-          </button>
-        )}
       </div>
-
-      {/* Collapse Toggle for Mini Sidebar */}
-      {isCollapsed && (
-        <div className="py-4 flex justify-center border-b border-white/5">
-          <button
-            onClick={toggleSidebar}
-            className="h-9 w-9 rounded-lg bg-white/5 flex items-center justify-center text-gray-400 hover:text-white hover:bg-white/10 transition-all"
-          >
-            <PanelLeftOpen className="w-5 h-5" />
-          </button>
-        </div>
-      )}
 
       {/* Navigation */}
       <nav className="flex-1 px-3 py-6 space-y-2 overflow-y-auto overflow-x-hidden custom-scrollbar">
@@ -300,6 +272,15 @@ export function Sidebar() {
 
       {/* Footer Area */}
       <div className="p-3 border-t border-white/5 space-y-1 shrink-0 overflow-hidden">
+        <button
+          onClick={toggleSidebar}
+          title={isCollapsed ? "Expand sidebar" : "Collapse sidebar"}
+          aria-label={isCollapsed ? "Expand sidebar" : "Collapse sidebar"}
+          className={cn("flex items-center rounded-xl text-gray-400 hover:text-white hover:bg-white/5 transition-all", isCollapsed ? "h-10 w-10 justify-center mx-auto" : "w-full gap-3 px-3 py-2.5")}
+        >
+          {isCollapsed ? <PanelLeftOpen className="w-4 h-4" /> : <PanelLeftClose className="w-4 h-4" />}
+          {!isCollapsed && <span className="text-[13.5px]">Collapse sidebar</span>}
+        </button>
         <Link
           href="/admin/settings"
           title={isCollapsed ? "Settings" : undefined}

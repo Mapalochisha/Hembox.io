@@ -4,10 +4,9 @@ import { Sidebar } from "@/components/admin/sidebar"
 import { useAdmin } from "@/hooks/use-admin"
 import { SidebarProvider, useSidebar } from "@/components/admin/sidebar-provider"
 import { cn } from "@/lib/utils"
-import { Menu } from "lucide-react"
 
 function AdminLayoutContent({ children }: { children: React.ReactNode }) {
-  const { isCollapsed, toggleSidebar } = useSidebar()
+  const { isCollapsed } = useSidebar()
   const { isAdmin, isLoading } = useAdmin()
 
   if (isLoading) {

@@ -3,7 +3,7 @@
 import Link from "next/link"
 import { usePathname, useRouter } from "next/navigation"
 import { BRAND_NAME } from "@/lib/brand"
-import { BrandMark } from "@/components/brand/brand-mark"
+import { BrandLogo } from "@/components/brand/brand-logo"
 import { useEffect, useRef, useState } from "react"
 import { useAuth } from "@/components/providers/auth-provider"
 import { cn } from "@/lib/utils"
@@ -151,8 +151,7 @@ export function PortalShell({ children, title }: {
     <>
       <div className="px-5 pb-6 pt-5">
         <Link href="/" className="inline-flex items-center gap-3" onClick={() => setMobileOpen(false)} aria-label={`${BRAND_NAME} home`}>
-          <BrandMark size={40} className="rounded-xl shadow-lg shadow-black/10" />
-          <span className="text-[18px] font-extrabold tracking-tight text-white">{BRAND_NAME}</span>
+          <BrandLogo className="h-9 w-[190px] bg-white group-hover:bg-gradient-to-r group-hover:from-teal group-hover:to-coral" />
         </Link>
         <div className="mt-6 rounded-2xl border border-white/[0.08] bg-white/[0.04] p-3">
           <div className="flex items-center gap-3">
