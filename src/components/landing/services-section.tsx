@@ -127,7 +127,6 @@ export function ServicesSection() {
     <section id="services" className="py-24 relative overflow-hidden">
       <div className="max-w-[1200px] mx-auto px-6 lg:px-8">
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <h2 className="text-[13px] font-bold tracking-[0.2em] text-coral uppercase mb-3">Our Solutions</h2>
           <h3 className="text-[32px] sm:text-[40px] font-black tracking-tight text-navy leading-tight">The right digital solution for <span className="text-teal">what comes next.</span></h3>
           <p className="mt-4 text-gray-600 text-[16px] sm:text-[18px]">Explore focused services and complete solution families. Each offering has its own scope, deliverables and pricing.</p>
         </div>

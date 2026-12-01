@@ -133,7 +133,6 @@ export default function AdminDomainsPage() {
     <div className="space-y-8">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="text-xs font-bold uppercase tracking-[0.16em] text-teal">Domain reselling</p>
           <h1 className="mt-2 text-3xl font-black tracking-tight text-navy">TLD catalogue & pricing</h1>
           <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-600">
             Enter costs and FX inputs only after verifying them from a documented source. Retail prices are calculated server-side in ZMW.

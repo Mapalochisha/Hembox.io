@@ -26,10 +26,9 @@ const navigation = [
   ]},
 ]
 
-export function PortalShell({ children, title, eyebrow = "CLIENT WORKSPACE" }: {
+export function PortalShell({ children, title }: {
   children: React.ReactNode
   title: string
-  eyebrow?: string
 }) {
   const pathname = usePathname()
   const router = useRouter()
@@ -226,7 +225,6 @@ export function PortalShell({ children, title, eyebrow = "CLIENT WORKSPACE" }: {
           <div className="flex min-w-0 items-center gap-3">
             <button ref={mobileMenuTriggerRef} aria-label="Open workspace navigation" aria-expanded={mobileOpen} onClick={() => setMobileOpen(true)} className="grid h-9 w-9 shrink-0 place-items-center rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-50 lg:hidden"><Menu className="h-4 w-4"/></button>
             <div className="min-w-0">
-              <p className="hidden text-[9px] font-bold tracking-[0.17em] text-slate-400 sm:block">{eyebrow}</p>
               <h1 className="truncate text-[15px] font-bold tracking-tight text-[#172338] sm:mt-0.5 sm:text-base">{title}</h1>
             </div>
           </div>

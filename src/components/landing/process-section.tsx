@@ -33,7 +33,6 @@ export function ProcessSection() {
       <div className="max-w-[1200px] mx-auto px-6 lg:px-8">
         <div className="grid lg:grid-cols-2 gap-16 items-center">
           <div>
-            <h2 className="text-[13px] font-bold tracking-[0.2em] text-teal uppercase mb-3">Our Process</h2>
             <h3 className="text-[36px] sm:text-[48px] font-black tracking-tight leading-tight mb-6">
               How we bring your <br /> 
               <span className="text-teal">vision to life.</span>

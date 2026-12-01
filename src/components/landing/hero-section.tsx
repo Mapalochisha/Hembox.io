@@ -49,7 +49,6 @@ export function HeroSection() {
       <div className="grid lg:grid-cols-[1.05fr_0.95fr] gap-16 lg:gap-12 items-center">
         {/* Left Content */}
         <div className="relative">
-          <p className="mb-5 text-xs sm:text-sm font-bold uppercase tracking-[0.22em] text-teal">Build Beyond Boundaries.</p>
           <h1 className="text-[44px] leading-[1.05] sm:text-[56px] lg:text-[68px] xl:text-[76px] font-[900] tracking-[-0.02em] text-navy">
             Ideas into
             <span className="block">digital</span>

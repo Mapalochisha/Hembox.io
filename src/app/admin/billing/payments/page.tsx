@@ -62,7 +62,7 @@ export default function AdminBillingPaymentsPage() {
 
   return <main className="space-y-6">
     <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-      <div><Link href="/admin" className="mb-3 inline-flex items-center gap-2 text-sm font-medium text-slate-500 hover:text-navy"><ArrowLeft className="h-4 w-4" /> Admin dashboard</Link><p className="text-xs font-bold uppercase tracking-[0.18em] text-teal">Finance operations</p><h1 className="mt-2 text-3xl font-bold tracking-tight text-navy">Payment claim review</h1><p className="mt-2 max-w-2xl text-sm leading-6 text-slate-600">Verify money received before approving a claim. A receipt or transaction reference alone is not proof of settlement.</p></div>
+      <div><Link href="/admin" className="mb-3 inline-flex items-center gap-2 text-sm font-medium text-slate-500 hover:text-navy"><ArrowLeft className="h-4 w-4" /> Admin dashboard</Link><h1 className="mt-2 text-3xl font-bold tracking-tight text-navy">Payment claim review</h1><p className="mt-2 max-w-2xl text-sm leading-6 text-slate-600">Verify money received before approving a claim. A receipt or transaction reference alone is not proof of settlement.</p></div>
       <button onClick={() => void load()} className="inline-flex items-center justify-center gap-2 self-start rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 shadow-sm hover:bg-slate-50"><RefreshCw className="h-4 w-4" /> Refresh queue</button>
     </div>
     {error && <div role="alert" className="flex gap-3 rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-800"><AlertCircle className="h-5 w-5 shrink-0" />{error}</div>}

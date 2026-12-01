@@ -46,7 +46,6 @@ export function PortfolioSection() {
       <div className="max-w-[1200px] mx-auto px-6 lg:px-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
           <div className="max-w-2xl">
-            <h2 className="text-[13px] font-bold tracking-[0.2em] text-coral uppercase mb-3">Our Work</h2>
             <h3 className="text-[32px] sm:text-[40px] font-black tracking-tight text-navy leading-tight">
               Crafting <span className="text-teal">digital experiences</span> that matter.
             </h3>
@@ -75,7 +74,6 @@ export function PortfolioSection() {
                   </div>
                 </div>
               </div>
-              <p className="text-[14px] font-bold text-teal uppercase tracking-wider mb-2">{project.category}</p>
               <h4 className="text-[24px] font-black text-navy">{project.title}</h4>
             </div>
           ))}

@@ -261,7 +261,7 @@ export default function BillsPage() {
     <PortalShell title="Bills & payments">
       <div className="mx-auto max-w-7xl">
         <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-          <div><p className="text-xs font-bold uppercase tracking-[0.18em] text-teal">Account centre</p><h1 className="mt-2 text-3xl font-bold tracking-tight text-navy sm:text-4xl">Bills & payments</h1><p className="mt-2 max-w-2xl text-sm leading-6 text-slate-600">Review invoices, track payment claims, and discuss alternative payment arrangements directly with HEMBOX.</p></div>
+          <div><h1 className="mt-2 text-3xl font-bold tracking-tight text-navy sm:text-4xl">Bills & payments</h1><p className="mt-2 max-w-2xl text-sm leading-6 text-slate-600">Review invoices, track payment claims, and discuss alternative payment arrangements directly with HEMBOX.</p></div>
           <button onClick={() => void load()} className="inline-flex items-center justify-center gap-2 self-start rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 shadow-sm hover:bg-slate-50 sm:self-auto"><RefreshCw className="h-4 w-4" /> Refresh</button>
         </div>
 

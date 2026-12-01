@@ -66,7 +66,7 @@ export default function AdminManualPaymentsPage() {
       <div>
         <Link href="/admin/domains/orders" className="inline-flex items-center gap-2 text-sm font-semibold text-slate-500 hover:text-teal"><ArrowLeft className="h-4 w-4" /> Domain orders</Link>
         <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-          <div><p className="text-xs font-bold uppercase tracking-[0.16em] text-teal">Operations</p><h1 className="mt-2 text-3xl font-black tracking-tight text-navy">Manual payment review</h1><p className="mt-2 max-w-2xl text-sm leading-6 text-slate-600">Verify actual settled funds in the receiving account before confirming a claim. Customer receipts and screenshots are not proof of settlement.</p></div>
+          <div><h1 className="mt-2 text-3xl font-black tracking-tight text-navy">Manual payment review</h1><p className="mt-2 max-w-2xl text-sm leading-6 text-slate-600">Verify actual settled funds in the receiving account before confirming a claim. Customer receipts and screenshots are not proof of settlement.</p></div>
           <button onClick={() => void load()} disabled={loading} className="inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 text-sm font-bold disabled:opacity-50"><RefreshCw className="h-4 w-4" /> Refresh</button>
         </div>
       </div>

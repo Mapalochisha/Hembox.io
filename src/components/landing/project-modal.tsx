@@ -98,7 +98,6 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
         <div className="w-full md:w-2/5 p-8 sm:p-12 flex flex-col overflow-y-auto custom-scrollbar">
           <div className="flex items-start justify-between mb-8">
             <div>
-              <p className="text-[13px] font-bold text-teal uppercase tracking-[0.2em] mb-2">{project.category}</p>
               <h3 className="text-[28px] sm:text-[32px] font-black text-navy leading-tight">{project.title}</h3>
             </div>
             <button 

@@ -285,7 +285,6 @@ export default function DomainsPage() {
         <section className="border-y border-slate-100 bg-slate-50/80 py-14 sm:py-16">
           <div className="mx-auto max-w-[1120px] px-5 sm:px-8">
             <div className="mx-auto mb-9 max-w-2xl text-center">
-              <p className="text-xs font-bold uppercase tracking-[0.18em] text-coral">Straightforward by design</p>
               <h2 className="mt-3 text-3xl font-black tracking-tight sm:text-4xl">No guesswork. No hidden surprises.</h2>
               <p className="mt-4 text-base leading-7 text-slate-600">
                 Availability is checked with our registrar. Registration and renewal prices come from the HEMBOX domain pricing catalogue.
@@ -306,7 +305,6 @@ export default function DomainsPage() {
         <section className="mx-auto max-w-[1120px] px-5 py-14 sm:px-8 sm:py-16">
           <div className="flex flex-col items-start justify-between gap-8 rounded-[28px] bg-navy p-7 text-white sm:rounded-[36px] sm:p-10 md:flex-row md:items-center">
             <div className="max-w-2xl">
-              <p className="text-xs font-bold uppercase tracking-[0.18em] text-teal">More than a domain</p>
               <h2 className="mt-3 text-3xl font-black tracking-tight sm:text-4xl">Need a website to go with it?</h2>
               <p className="mt-4 max-w-xl text-sm leading-6 text-slate-300 sm:text-base sm:leading-7">
                 Start with your domain, then build a website that gives your business a home online. Domain purchase and website development remain separate choices.

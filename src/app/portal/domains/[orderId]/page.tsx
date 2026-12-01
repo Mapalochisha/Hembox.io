@@ -121,7 +121,6 @@ export default function ManageDomainPage() {
         </Link>
         <header className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.16em] text-teal">Domain management</p>
             <h1 className="mt-2 break-all text-3xl font-black tracking-tight text-navy">{order?.domain_name ?? "Manage domain"}</h1>
             <p className="mt-2 text-sm text-slate-500">Review domain details and submit renewal or nameserver requests.</p>
           </div>

@@ -39,7 +39,6 @@ export function ContactCTA() {
 
           <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
             <div className="text-left">
-              <h2 className="text-[13px] font-bold tracking-[0.2em] text-teal uppercase mb-4">Let&apos;s Talk</h2>
               <h3 className="text-[32px] sm:text-[48px] font-black text-white tracking-tight leading-[1.1] mb-6">
                 Ready to transform <br className="hidden sm:block" />
                 your <span className="text-teal text-nowrap">digital identity?</span>

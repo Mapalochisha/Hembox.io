@@ -261,7 +261,6 @@ export default function CustomerDomainsPage() {
       <main className="mx-auto max-w-5xl px-0 pb-10">
         <header className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.16em] text-teal">Customer area</p>
             <h1 className="mt-2 text-3xl font-black tracking-tight text-navy sm:text-4xl">My domains</h1>
             <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-600">Manage domains you own and follow new domain orders from one place.</p>
           </div>

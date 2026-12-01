@@ -64,7 +64,7 @@ export default function AdminDomainSandboxPage() {
   const date=(v:string|null)=>v?new Date(v).toLocaleString():"—"
   return <div className="space-y-6">
     <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-      <div><p className="text-xs font-bold uppercase tracking-wider text-teal">Provider: NameSilo OTE · No live operations</p><h1 className="mt-1 text-3xl font-black text-navy">Sandbox domain operations</h1><p className="mt-2 text-sm text-slate-500">Review test-payment references, approve or reject them, and reconcile registrar outcomes.</p></div>
+      <div><h1 className="mt-1 text-3xl font-black text-navy">Sandbox domain operations</h1><p className="mt-2 text-sm text-slate-500">Review test-payment references, approve or reject them, and reconcile registrar outcomes.</p></div>
       <button onClick={()=>{setLoading(true);load().catch(e=>setError(e instanceof Error?e.message:"Refresh failed.")).finally(()=>setLoading(false))}} className="inline-flex h-10 items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 text-sm font-bold"><RefreshCw className="h-4 w-4"/>Refresh</button>
     </div>
     <div className="flex items-start gap-3 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-950"><ShieldCheck className="h-5 w-5 shrink-0"/><p>Sandbox payments are zero-value test acknowledgements, not invoices or verified funds. The HEMBOX retail TLD price catalogue is currently empty. Approval calls NameSilo OTE only; it never enables live registration.</p></div>

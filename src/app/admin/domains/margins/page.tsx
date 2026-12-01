@@ -79,7 +79,6 @@ export default function AdminDomainMarginsPage() {
       <Link href="/admin/domains" className="inline-flex items-center gap-2 text-sm font-semibold text-slate-500 hover:text-teal"><ArrowLeft className="h-4 w-4" /> TLD catalogue & pricing</Link>
       <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="text-xs font-bold uppercase tracking-[0.16em] text-teal">Domain reselling</p>
           <h1 className="mt-2 text-3xl font-black tracking-tight text-navy">Quote margin report</h1>
           <p className="mt-2 max-w-3xl text-sm leading-6 text-slate-600">Indicative margin estimates calculated from the immutable wholesale, FX and retail inputs saved with recent quotes.</p>
         </div>
