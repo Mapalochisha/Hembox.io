@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils"
 import {
   Bell, BriefcaseBusiness, ChevronDown, CreditCard, Files, FolderKanban,
   Globe2, LayoutDashboard, Menu, MessageSquare, Settings2, Sparkles,
-  X, LogOut, ArrowUpRight
+  X, LogOut, ArrowUpRight, PanelLeftClose
 } from "lucide-react"
 
 const navigation = [
@@ -35,6 +35,7 @@ export function PortalShell({ children, title }: {
   const router = useRouter()
   const { user, isLoading, signOut } = useAuth()
   const [mobileOpen, setMobileOpen] = useState(false)
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false)
   const mobileMenuTriggerRef = useRef<HTMLButtonElement>(null)
   const wasMobileOpen = useRef(false)
   const [unreadNotifications, setUnreadNotifications] = useState(0)
@@ -149,11 +150,31 @@ export function PortalShell({ children, title }: {
 
   const navContents = (
     <>
-      <div className="px-5 pb-6 pt-5">
-        <Link href="/" className="inline-flex items-center gap-3" onClick={() => setMobileOpen(false)} aria-label={`${BRAND_NAME} home`}>
-          <BrandLogo className="h-9 w-[190px] bg-white group-hover:bg-gradient-to-r group-hover:from-teal group-hover:to-coral" />
-        </Link>
-        <div className="mt-6 rounded-2xl border border-white/[0.08] bg-white/[0.04] p-3">
+      <div className={cn("pb-6 pt-5 transition-[padding] duration-300", sidebarCollapsed ? "px-3" : "px-5")}>
+        <div className="flex h-9 items-center justify-between gap-2">
+          <Link
+            href="/"
+            onClick={(event) => {
+              setMobileOpen(false)
+              if (sidebarCollapsed && !mobileOpen) {
+                event.preventDefault()
+                setSidebarCollapsed(false)
+              }
+            }}
+            aria-label={sidebarCollapsed ? "Expand sidebar" : `${BRAND_NAME} home`}
+            title={sidebarCollapsed ? "Expand sidebar" : "Home"}
+            className="group flex h-full min-w-0 flex-1 items-center overflow-hidden"
+          >
+            <BrandLogo variant={sidebarCollapsed ? "mark" : "wordmark"} className={sidebarCollapsed ? "" : "h-[22px] w-[170px]"} />
+          </Link>
+          {!sidebarCollapsed && (
+            <button type="button" onClick={() => setSidebarCollapsed(true)} aria-label="Collapse sidebar" title="Collapse sidebar"
+              className="hidden h-9 w-9 shrink-0 place-items-center rounded-lg text-slate-400 transition-colors duration-200 hover:bg-white/10 hover:text-teal lg:grid">
+              <PanelLeftClose className="h-5 w-5" />
+            </button>
+          )}
+        </div>
+        {!sidebarCollapsed && <div className="mt-6 rounded-2xl border border-white/[0.08] bg-white/[0.04] p-3">
           <div className="flex items-center gap-3">
             <div className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-white/10 text-xs font-bold text-white">{initials}</div>
             <div className="min-w-0 flex-1">
@@ -162,23 +183,23 @@ export function PortalShell({ children, title }: {
             </div>
             <ChevronDown className="h-4 w-4 text-slate-500" />
           </div>
-        </div>
+        </div>}
       </div>
 
       <nav aria-label="Client workspace navigation" className="flex-1 space-y-7 overflow-y-auto px-3 pb-4">
         {navigation.map((group) => (
           <div key={group.label}>
-            <p className="mb-2 px-3 text-[10px] font-bold tracking-[0.18em] text-slate-500">{group.label}</p>
+            {!sidebarCollapsed && <p className="mb-2 px-3 text-[10px] font-bold tracking-[0.18em] text-slate-500">{group.label}</p>}
             <div className="space-y-1">
               {group.items.map((item) => {
                 const active = item.href === "/portal" ? pathname === item.href : pathname === item.href || pathname.startsWith(item.href + "/")
                 const Icon = item.icon
                 return <Link key={item.href} href={item.href} onClick={() => setMobileOpen(false)} aria-current={active ? "page" : undefined}
-                  className={cn("group flex min-h-11 items-center gap-3 rounded-xl px-3 text-[13px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal",
-                    active ? "bg-teal text-[#102033] shadow-sm shadow-teal/10" : "text-slate-400 hover:bg-white/[0.06] hover:text-white")}>
+                  className={cn("group flex min-h-11 items-center rounded-xl text-[13px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal",
+                    sidebarCollapsed ? "justify-center px-0" : "gap-3 px-3",
+                    active ? "bg-teal text-[#102033] shadow-sm shadow-teal/10" : "text-slate-400 hover:bg-white/[0.06] hover:text-white")} title={sidebarCollapsed ? item.label : undefined}>
                   <Icon className={cn("h-[17px] w-[17px] shrink-0", active ? "text-[#102033]" : "text-slate-500 group-hover:text-teal")} strokeWidth={1.8}/>
-                  <span className="flex-1">{item.label}</span>
-                  {active && <span className="h-1.5 w-1.5 rounded-full bg-[#102033]" />}
+                  {!sidebarCollapsed && <><span className="flex-1">{item.label}</span>{active && <span className="h-1.5 w-1.5 rounded-full bg-[#102033]" />}</>}
                 </Link>
               })}
             </div>
@@ -187,21 +208,22 @@ export function PortalShell({ children, title }: {
         <div>
           <p className="mb-2 px-3 text-[10px] font-bold tracking-[0.18em] text-slate-500">ACCOUNT</p>
           <Link href="/portal/settings" onClick={() => setMobileOpen(false)} aria-current={pathname.startsWith("/portal/settings") ? "page" : undefined}
-            className={cn("flex min-h-11 items-center gap-3 rounded-xl px-3 text-[13px] font-medium transition-colors",
-              pathname.startsWith("/portal/settings") ? "bg-teal text-[#102033]" : "text-slate-400 hover:bg-white/[0.06] hover:text-white")}>
-            <Settings2 className="h-[17px] w-[17px]" strokeWidth={1.8}/> Account settings
+            className={cn("flex min-h-11 items-center rounded-xl text-[13px] font-medium transition-colors",
+              sidebarCollapsed ? "justify-center px-0" : "gap-3 px-3",
+              pathname.startsWith("/portal/settings") ? "bg-teal text-[#102033]" : "text-slate-400 hover:bg-white/[0.06] hover:text-white")} title={sidebarCollapsed ? "Account settings" : undefined}>
+            <Settings2 className="h-[17px] w-[17px]" strokeWidth={1.8}/> {!sidebarCollapsed && "Account settings"}
           </Link>
         </div>
       </nav>
 
       <div className="border-t border-white/[0.08] p-3">
-        <Link href="/portal/services/catalogue" onClick={() => setMobileOpen(false)} className="group flex items-center gap-3 rounded-xl border border-white/[0.09] bg-white/[0.04] p-3 transition hover:border-teal/40 hover:bg-white/[0.07]">
+        {!sidebarCollapsed && <Link href="/portal/services/catalogue" onClick={() => setMobileOpen(false)} className="group flex items-center gap-3 rounded-xl border border-white/[0.09] bg-white/[0.04] p-3 transition hover:border-teal/40 hover:bg-white/[0.07]">
           <span className="grid h-9 w-9 place-items-center rounded-xl bg-teal/10 text-teal"><Sparkles className="h-4 w-4"/></span>
           <span className="min-w-0 flex-1"><span className="block text-xs font-semibold text-white">Need something new?</span><span className="mt-0.5 block text-[11px] text-slate-400">Explore our services</span></span>
           <ArrowUpRight className="h-4 w-4 text-slate-500 transition group-hover:text-teal"/>
-        </Link>
-        <button onClick={() => void signOut()} className="mt-2 flex min-h-10 w-full items-center gap-3 rounded-xl px-3 text-left text-xs font-medium text-slate-400 transition hover:bg-rose-400/10 hover:text-rose-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal">
-          <LogOut className="h-4 w-4"/> Sign out
+        </Link>}
+        <button onClick={() => void signOut()} title={sidebarCollapsed ? "Sign out" : undefined} className={cn("mt-2 flex min-h-10 w-full items-center rounded-xl text-left text-xs font-medium text-slate-400 transition hover:bg-rose-400/10 hover:text-rose-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal", sidebarCollapsed ? "justify-center px-0" : "gap-3 px-3")}>
+          <LogOut className="h-4 w-4"/> {!sidebarCollapsed && "Sign out"}
         </button>
       </div>
     </>
@@ -209,14 +231,14 @@ export function PortalShell({ children, title }: {
 
   return (
     <div className="min-h-screen bg-[#f6f8fb] text-[#172338]">
-      <aside className="fixed inset-y-0 left-0 z-40 hidden w-[258px] flex-col border-r border-white/[0.06] bg-[#111c2e] lg:flex">{navContents}</aside>
+      <aside className={cn("fixed inset-y-0 left-0 z-40 hidden flex-col border-r border-white/[0.06] bg-[#111c2e] transition-[width] duration-300 ease-in-out lg:flex", sidebarCollapsed ? "w-[80px]" : "w-[258px]")}>{navContents}</aside>
       {mobileOpen && <button aria-label="Close navigation overlay" onClick={() => setMobileOpen(false)} className="fixed inset-0 z-40 bg-slate-950/50 lg:hidden" />}
       {mobileOpen && <aside className="fixed inset-y-0 left-0 z-50 flex w-[min(86vw,300px)] flex-col border-r border-white/[0.06] bg-[#111c2e] shadow-2xl lg:hidden">
         <div className="absolute right-3 top-4 z-10"><button aria-label="Close navigation" onClick={() => setMobileOpen(false)} className="grid h-9 w-9 place-items-center rounded-lg text-slate-300 hover:bg-white/10"><X className="h-5 w-5"/></button></div>
         {navContents}
       </aside>}
 
-      <div className="min-h-screen lg:pl-[258px]">
+      <div className={cn("min-h-screen transition-[padding] duration-300 ease-in-out", sidebarCollapsed ? "lg:pl-[80px]" : "lg:pl-[258px]")}>
         <header className="sticky top-0 z-30 flex h-[68px] items-center justify-between border-b border-slate-200/80 bg-white/90 px-4 backdrop-blur-xl sm:px-6 lg:px-9">
           <div className="flex min-w-0 items-center gap-3">
             <button ref={mobileMenuTriggerRef} aria-label="Open workspace navigation" aria-expanded={mobileOpen} onClick={() => setMobileOpen(true)} className="grid h-9 w-9 shrink-0 place-items-center rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-50 lg:hidden"><Menu className="h-4 w-4"/></button>

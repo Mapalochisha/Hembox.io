@@ -20,7 +20,6 @@ import {
   Settings,
   LogOut,
   PanelLeftClose,
-  PanelLeftOpen,
   ChevronRight,
 } from "lucide-react"
 import { useAuth } from "@/components/providers/auth-provider"
@@ -244,17 +243,29 @@ export function Sidebar() {
       <div
         className={cn(
           "h-[72px] flex items-center border-b border-white/5 shrink-0 transition-all duration-300",
-          "justify-center px-3"
+          isCollapsed ? "justify-center px-3" : "justify-between px-5"
         )}
       >
         <Link
           href="/"
-          onClick={() => { if (isCollapsed) toggleSidebar() }}
-          aria-label="HEMBOX Tech home"
-          className="group flex h-full w-full items-center justify-center"
+          onClick={(event) => { if (isCollapsed) { event.preventDefault(); toggleSidebar() } }}
+          aria-label={isCollapsed ? "Expand sidebar" : "HEMBOX Technologies home"}
+          title={isCollapsed ? "Expand sidebar" : "Home"}
+          className="group flex h-full min-w-0 flex-1 items-center justify-start overflow-hidden"
         >
-          <BrandLogo variant={isCollapsed ? "mark" : "wordmark"} className={cn("bg-white group-hover:bg-gradient-to-r group-hover:from-teal group-hover:to-coral", isCollapsed ? "h-10 w-10" : "h-9 w-[190px]")} />
+          <BrandLogo variant={isCollapsed ? "mark" : "wordmark"} className={isCollapsed ? "bg-white" : "h-[24px] w-[190px] bg-white"} />
         </Link>
+        {!isCollapsed && (
+          <button
+            type="button"
+            onClick={toggleSidebar}
+            aria-label="Collapse sidebar"
+            title="Collapse sidebar"
+            className="grid h-9 w-9 shrink-0 place-items-center rounded-lg text-slate-400 transition-colors duration-200 hover:bg-white/10 hover:text-teal"
+          >
+            <PanelLeftClose className="h-5 w-5" />
+          </button>
+        )}
       </div>
 
       {/* Navigation */}
@@ -272,15 +283,6 @@ export function Sidebar() {
 
       {/* Footer Area */}
       <div className="p-3 border-t border-white/5 space-y-1 shrink-0 overflow-hidden">
-        <button
-          onClick={toggleSidebar}
-          title={isCollapsed ? "Expand sidebar" : "Collapse sidebar"}
-          aria-label={isCollapsed ? "Expand sidebar" : "Collapse sidebar"}
-          className={cn("flex items-center rounded-xl text-gray-400 hover:text-white hover:bg-white/5 transition-all", isCollapsed ? "h-10 w-10 justify-center mx-auto" : "w-full gap-3 px-3 py-2.5")}
-        >
-          {isCollapsed ? <PanelLeftOpen className="w-4 h-4" /> : <PanelLeftClose className="w-4 h-4" />}
-          {!isCollapsed && <span className="text-[13.5px]">Collapse sidebar</span>}
-        </button>
         <Link
           href="/admin/settings"
           title={isCollapsed ? "Settings" : undefined}
