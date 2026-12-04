@@ -40,8 +40,8 @@ export function ContactCTA() {
           <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
             <div className="text-left">
               <h3 className="text-[32px] sm:text-[48px] font-black text-white tracking-tight leading-[1.1] mb-6">
-                Ready to transform <br className="hidden sm:block" />
-                your <span className="text-teal text-nowrap">digital identity?</span>
+                Have a project in mind? <br className="hidden sm:block" />
+                tell us what you need.
               </h3>
               <p className="text-gray-400 text-[16px] sm:text-[18px] leading-relaxed mb-10 max-w-[500px]">
                 Tell us what you&apos;re building and we&apos;ll help you turn the idea into a polished digital experience.
@@ -109,7 +109,7 @@ export function ContactCTA() {
             </div>
 
             <div className="bg-white/5 backdrop-blur-md rounded-[28px] sm:rounded-[32px] p-6 sm:p-8 border border-white/10 w-full">
-              <h4 className="text-[18px] sm:text-[20px] font-bold text-white mb-2">Start a project</h4>
+              <h4 className="text-[18px] sm:text-[20px] font-bold text-white mb-2">Tell us about your project</h4>
               <p className="text-gray-400 text-[13px] sm:text-[14px] mb-8">Tell us what you&apos;re looking to build. We&apos;ll help you work out the right next step.</p>
 
               <Button
