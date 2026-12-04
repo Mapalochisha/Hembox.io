@@ -61,7 +61,7 @@ export function HeroSection() {
           </h1>
 
           <p className="mt-6 text-[18px] sm:text-[20px] leading-relaxed text-gray-600 max-w-[520px]">
-            From standout branding and high-performing websites to custom applications and digital systems, we turn ambitious ideas into practical digital experiences.
+            We help businesses shape how they look online, build websites that make it easier for customers to act, and develop software for the work behind the scenes.
           </p>
 
           <div className="mt-9 flex flex-col sm:flex-row gap-3">
