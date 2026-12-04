@@ -106,7 +106,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const supabase = await createClient()
   const { data } = await supabase.from("services").select("title,description,long_description,page_type").eq("slug", slug).eq("status", "active").maybeSingle()
   if (!data) return { title: "Digital Services | HEMBOX Tech", description: "Explore website, branding and digital product services from HEMBOX Tech." }
-  const raw = data.long_description || data.description || (data.page_type === "family" ? `Explore ${data.title} services and offerings from HEMBOX Tech.` : `${data.title} from HEMBOX Tech.`)
+  const raw = data.description || data.long_description || (data.page_type === "family" ? `Explore ${data.title} services from HEMBOX Tech.` : `${data.title} from HEMBOX Tech.`)
   const description = raw.replace(/\s+/g, " ").trim()
   return { title: `${data.title} | HEMBOX Tech`, description: description.length > 160 ? `${description.slice(0, 157).replace(/\s+\S*$/, "")}...` : description }
 }
