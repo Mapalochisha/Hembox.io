@@ -20,17 +20,17 @@ const inter = Inter({
 export const metadata: Metadata = {
   metadataBase: new URL("https://hembox.tech"),
   title: `${BRAND_NAME} — ${BRAND_TAGLINE}`,
-  description: "HEMBOX Tech designs brands, builds business websites and develops digital products for companies in Zambia. Explore our services and start a project.",
+  description: "Brand identity, business websites and custom digital tools for Zambian businesses. See how HEMBOX Tech can help with your next project.",
   openGraph: {
     title: `${BRAND_NAME} — ${BRAND_TAGLINE}`,
-    description: "Brand identity, business websites and digital products from HEMBOX Tech, a technology company serving businesses in Zambia.",
+    description: "A Zambian technology company for brand identity, business websites and digital tools that help businesses work and grow.",
     siteName: BRAND_NAME,
     type: "website",
   },
   twitter: {
     card: "summary",
     title: `${BRAND_NAME} — ${BRAND_TAGLINE}`,
-    description: "Explore branding, website design and digital product services from HEMBOX Tech. Practical technology built around the needs of your business.",
+    description: "Explore branding, website design and digital tools from HEMBOX Tech, built around the way your business works.",
   },
   icons: {
     icon: [{ url: "/favicon.svg", type: "image/svg+xml" }],
