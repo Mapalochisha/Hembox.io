@@ -21,7 +21,7 @@ interface Service {
 }
 
 function priceLabel(service: Service) {
-  if (service.pricing_model === "quote" || service.price_amount == null) return "Request a quote"
+  if (service.pricing_model === "quote" || service.price_amount == null) return "Ask us for a quote"
   const amount = new Intl.NumberFormat("en-ZM", { maximumFractionDigits: 0 }).format(Number(service.price_amount))
   const prefix = service.pricing_model === "starting_from" ? "From " : ""
   const symbol = service.price_currency === "USD" ? "$" : service.price_currency === "ZAR" ? "R" : "K"
@@ -39,7 +39,7 @@ function familyPriceLabel(services: Service[], packages: Array<{ price_amount: n
       .map(pkg => ({ amount: Number(pkg.price_amount), currency: pkg.price_currency || "ZMW", suffix: pkg.price_suffix })),
   ].filter(candidate => Number.isFinite(candidate.amount) && candidate.amount >= 0)
 
-  if (!candidates.length) return "Request a quote"
+  if (!candidates.length) return "Ask us for a quote"
 
   // Compare like-for-like currencies; prefer ZMW when a family has mixed currencies.
   const currency = candidates.some(candidate => candidate.currency === "ZMW")
@@ -142,8 +142,8 @@ export function ServicesSection() {
                 <h4 className="text-[20px] font-bold text-navy mb-3 group-hover:text-teal transition-colors">{service.title}</h4>
                 <p className="text-gray-600 leading-relaxed text-[15px]">{service.description}</p>
                 <div className="mt-6 flex items-center justify-between gap-3">
-                  <span className="text-sm font-bold text-navy group-hover:text-teal transition-colors">{service.page_type === "family" ? "Explore solutions" : "Explore service"} <ArrowRight className="inline w-4 h-4" /></span>
-                  <span className="text-xs font-semibold text-gray-500 text-right">{service.page_type === "family" ? familyPrices[service.id] || "Request a quote" : priceLabel(service)}</span>
+                  <span className="text-sm font-bold text-navy group-hover:text-teal transition-colors">{service.page_type === "family" ? "View website options" : "View service details"} <ArrowRight className="inline w-4 h-4" /></span>
+                  <span className="text-xs font-semibold text-gray-500 text-right">{service.page_type === "family" ? familyPrices[service.id] || "Ask us for a quote" : priceLabel(service)}</span>
                 </div>
               </Link>
             )
