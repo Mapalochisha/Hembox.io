@@ -47,11 +47,11 @@ export function PortfolioSection() {
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
           <div className="max-w-2xl">
             <h3 className="text-[32px] sm:text-[40px] font-black tracking-tight text-navy leading-tight">
-              Crafting <span className="text-teal">digital experiences</span> that matter.
+              A closer look at the <span className="text-teal">work we've built.</span>
             </h3>
           </div>
           <button className="h-[52px] px-8 rounded-full border border-gray-200 font-semibold text-[15px] hover:bg-gray-50 transition shrink-0">
-            View All Projects
+            Explore our work
           </button>
         </div>
 
