@@ -1,6 +1,6 @@
 # Hembox Tech
 
-**Build Beyond Boundaries.** Hembox Tech provides branding, website development, applications, and digital systems. This repository contains the modular Next.js 14 application with TypeScript that powers its website and client/admin workspaces.
+**Ideas, Built Better.** Hembox Tech provides branding, website development, applications, and digital systems. This repository contains the modular Next.js 14 application with TypeScript that powers its website and client/admin workspaces.
 
 - **Public website** for branding, websites, applications, domains, and broader digital services
 - **Multi-method Authentication** (Email, Phone OTP, Google OAuth)

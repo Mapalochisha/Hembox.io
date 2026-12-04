@@ -23,7 +23,7 @@ const AgencyContext = createContext<AgencySettings>({
   phone_number: "+260 969 868508",
   whatsapp_number: "+260 969 868508",
   whatsapp_message: "Hi, I'm interested in your services!",
-  about_us_content: `${BRAND_NAME} helps businesses build beyond boundaries with digital experiences, branding, applications, and technology solutions.`,
+  about_us_content: `${BRAND_NAME} helps businesses shape their brand, build websites, develop software and put the right technology in place.`,
   terms_conditions: "",
   privacy_policy: "",
   instagram_url: "",
