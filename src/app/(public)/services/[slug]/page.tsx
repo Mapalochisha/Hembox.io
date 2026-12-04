@@ -32,7 +32,7 @@ function formatPrice(amount: number | null | undefined, currency = "ZMW", suffix
 }
 
 function Price({ service }: { service: any }) {
-  const label = service.pricing_model === "packages" ? "Choose a package" : formatPrice(service.price_amount, service.price_currency, service.price_suffix, service.pricing_model)
+  const label = service.pricing_model === "packages" ? "Choose a package that fits" : formatPrice(service.price_amount, service.price_currency, service.price_suffix, service.pricing_model)
   return <p className="text-3xl sm:text-4xl font-black tracking-tight text-navy">{label}</p>
 }
 
@@ -44,7 +44,7 @@ function FamilyPage({ service, solutions }: { service: any; solutions: any[] }) 
         <section className="relative overflow-hidden py-20 sm:py-28">
           <div className="absolute inset-0 grid-bg opacity-50 pointer-events-none" />
           <div className="max-w-[1200px] mx-auto px-6 lg:px-8 relative">
-            <Link href="/#services" className="inline-flex items-center gap-2 text-sm font-semibold text-gray-500 hover:text-navy transition mb-10"><ArrowLeft className="w-4 h-4" /> All solutions</Link>
+            <Link href="/#services" className="inline-flex items-center gap-2 text-sm font-semibold text-gray-500 hover:text-navy transition mb-10"><ArrowLeft className="w-4 h-4" /> Back to website services</Link>
             <div className="max-w-3xl">
               <h1 className="text-[42px] sm:text-[60px] font-black tracking-tight leading-[1.02]">{service.title}</h1>
               <p className="mt-6 text-lg sm:text-xl text-gray-600 leading-relaxed">{service.long_description || service.description}</p>
@@ -55,11 +55,11 @@ function FamilyPage({ service, solutions }: { service: any; solutions: any[] }) 
         <section className="py-20 bg-gray-50/70">
           <div className="max-w-[1200px] mx-auto px-6 lg:px-8">
             <div className="max-w-2xl mb-12">
-              <h2 className="text-[32px] sm:text-[42px] font-black tracking-tight">Choose the right starting point.</h2>
-              <p className="text-gray-600 mt-4">Each solution has its own dedicated page, scope and pricing. Open an offering to see exactly what is included.</p>
+              <h2 className="text-[32px] sm:text-[42px] font-black tracking-tight">Find the right fit</h2>
+              <p className="text-gray-600 mt-4">Compare the options below. Each page explains what the service covers, how it works and what it costs.</p>
             </div>
             {solutions.length === 0 ? (
-              <div className="rounded-3xl border border-dashed border-gray-300 bg-white p-10 text-center text-gray-500">Solutions are being added to this collection.</div>
+              <div className="rounded-3xl border border-dashed border-gray-300 bg-white p-10 text-center text-gray-500">We're adding more options to this collection.</div>
             ) : (
               <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {solutions.map((child) => (
@@ -74,7 +74,7 @@ function FamilyPage({ service, solutions }: { service: any; solutions: any[] }) 
                       <span className="text-xs font-bold uppercase tracking-wider text-gray-400">Pricing</span>
                       <span className="font-black text-navy">{formatPrice(child.price_amount, child.price_currency, child.price_suffix, child.pricing_model)}</span>
                     </div>
-                    <span className="inline-flex items-center gap-2 mt-5 text-sm font-bold text-teal">Explore offering <ArrowRight className="w-4 h-4" /></span>
+                    <span className="inline-flex items-center gap-2 mt-5 text-sm font-bold text-teal">View details <ArrowRight className="w-4 h-4" /></span>
                   </Link>
                 ))}
               </div>
@@ -86,7 +86,7 @@ function FamilyPage({ service, solutions }: { service: any; solutions: any[] }) 
           <section className="py-20">
             <div className="max-w-[1200px] mx-auto px-6 lg:px-8">
 
-              <h2 className="text-[32px] sm:text-[40px] font-black tracking-tight">Built around your business.</h2>
+              <h2 className="text-[32px] sm:text-[40px] font-black tracking-tight">What you can expect</h2>
               <div className="grid md:grid-cols-3 gap-5 mt-10">{asArray<string>(service.benefits).map((item, i) => <div key={i} className="rounded-[24px] border border-black/5 p-7"><CheckCircle2 className="w-6 h-6 text-teal mb-5" /><p className="font-bold">{item}</p></div>)}</div>
             </div>
           </section>
@@ -106,7 +106,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const supabase = await createClient()
   const { data } = await supabase.from("services").select("title,description,long_description,page_type").eq("slug", slug).eq("status", "active").maybeSingle()
   if (!data) return { title: "Digital Services | HEMBOX Tech", description: "Explore website, branding and digital product services from HEMBOX Tech." }
-  const raw = data.long_description || data.description || (data.page_type === "family" ? `Explore ${data.title} services and offerings from HEMBOX Tech.` : `${data.title} from HEMBOX Tech.`)
+  const raw = data.description || data.long_description || (data.page_type === "family" ? `Explore ${data.title} services from HEMBOX Tech.` : `${data.title} from HEMBOX Tech.`)
   const description = raw.replace(/\s+/g, " ").trim()
   return { title: `${data.title} | HEMBOX Tech`, description: description.length > 160 ? `${description.slice(0, 157).replace(/\s+\S*$/, "")}...` : description }
 }
@@ -173,7 +173,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
         {activePackages.length > 0 && (
           <section className="py-20 bg-gray-50/70" id="packages">
             <div className="max-w-[1200px] mx-auto px-6 lg:px-8">
-              <div className="max-w-2xl mb-12"><h2 className="text-[32px] sm:text-[42px] font-black tracking-tight">One product. The right level of service.</h2><p className="mt-4 text-gray-600">Compare the packages below. Each selection is attached to your enquiry so our team knows exactly what you are asking for.</p></div>
+              <div className="max-w-2xl mb-12"><h2 className="text-[32px] sm:text-[42px] font-black tracking-tight">Choose the package that suits the work</h2><p className="mt-4 text-gray-600">Compare what's included, then choose a package. Your selection will be attached to your enquiry so we can respond with the right context.</p></div>
               <div className="grid md:grid-cols-2 gap-6">
                 {activePackages.map((pkg) => (
                   <div key={pkg.id} className={`relative rounded-[28px] bg-white border p-8 flex flex-col ${pkg.is_popular ? "border-teal/40 shadow-xl shadow-teal/5" : "border-black/5"}`}>
@@ -190,11 +190,11 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           </section>
         )}
 
-        {benefits.length > 0 && <section className="py-20 bg-white"><div className="max-w-[1200px] mx-auto px-6 lg:px-8"><h2 className="text-[32px] sm:text-[40px] font-black tracking-tight">Built around your goals.</h2><div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5 mt-10">{benefits.map((item, i) => <div key={i} className="bg-white border border-black/5 rounded-[24px] p-7"><CheckCircle2 className="w-6 h-6 text-teal mb-5" /><p className="font-bold text-lg">{item}</p></div>)}</div></div></section>}
-        {deliverables.length > 0 && <section className="py-20"><div className="max-w-[1200px] mx-auto px-6 lg:px-8 grid lg:grid-cols-[0.8fr_1.2fr] gap-14"><div><h2 className="text-[32px] sm:text-[40px] font-black tracking-tight">A clear deliverable, not a vague promise.</h2></div><div className="grid sm:grid-cols-2 gap-4">{deliverables.map((item, i) => <div key={i} className="rounded-[20px] border border-black/5 p-6 bg-white"><span className="text-teal font-black mr-3">{String(i + 1).padStart(2, "0")}</span><span className="font-semibold">{item}</span></div>)}</div></div></section>}
-        {gallery.length > 0 && <section className="py-20 bg-navy text-white"><div className="max-w-[1200px] mx-auto px-6 lg:px-8"><h2 className="text-[32px] sm:text-[40px] font-black tracking-tight">See what this can look like.</h2><div className="grid md:grid-cols-2 gap-6 mt-10">{gallery.map((item, i) => { const image = typeof item === "string" ? { url: item } : item; return image.url ? <figure key={i} className="group overflow-hidden rounded-[28px] bg-white/5 border border-white/10"><img src={image.url} alt={image.title || service.title} className="w-full aspect-[4/3] object-cover group-hover:scale-[1.02] transition-transform duration-500" />{(image.title || image.caption) && <figcaption className="p-5">{image.title && <p className="font-bold">{image.title}</p>}{image.caption && <p className="text-white/60 text-sm mt-1">{image.caption}</p>}</figcaption>}</figure> : null })}</div></div></section>}
-        {process.length > 0 && <section className="py-20"><div className="max-w-[1200px] mx-auto px-6 lg:px-8"><h2 className="text-[32px] sm:text-[40px] font-black tracking-tight">From idea to launch.</h2><div className="grid md:grid-cols-2 lg:grid-cols-4 gap-5 mt-10">{process.map((step, i) => <div key={i} className="rounded-[24px] bg-gray-50 border border-black/5 p-7"><div className="text-teal font-black text-sm mb-8">{String(i + 1).padStart(2, "0")}</div><h3 className="font-black text-xl">{step.title || "Step"}</h3>{step.description && <p className="text-gray-600 mt-3 leading-relaxed">{step.description}</p>}</div>)}</div></div></section>}
-        {faqs.length > 0 && <section className="py-20 bg-gray-50/70"><div className="max-w-[900px] mx-auto px-6 lg:px-8"><h2 className="text-[32px] sm:text-[40px] font-black tracking-tight mb-10">Questions, answered.</h2><div className="space-y-3">{faqs.map((faq, i) => <details key={i} className="group bg-white border border-black/5 rounded-[20px] p-6"><summary className="cursor-pointer list-none font-bold flex items-center justify-between gap-4">{faq.question}<ChevronDown className="w-5 h-5 shrink-0 text-gray-400 group-open:rotate-180 transition-transform" /></summary><p className="text-gray-600 leading-relaxed mt-4">{faq.answer}</p></details>)}</div></div></section>}
+        {benefits.length > 0 && <section className="py-20 bg-white"><div className="max-w-[1200px] mx-auto px-6 lg:px-8"><h2 className="text-[32px] sm:text-[40px] font-black tracking-tight">What this service is designed to do</h2><div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5 mt-10">{benefits.map((item, i) => <div key={i} className="bg-white border border-black/5 rounded-[24px] p-7"><CheckCircle2 className="w-6 h-6 text-teal mb-5" /><p className="font-bold text-lg">{item}</p></div>)}</div></div></section>}
+        {deliverables.length > 0 && <section className="py-20"><div className="max-w-[1200px] mx-auto px-6 lg:px-8 grid lg:grid-cols-[0.8fr_1.2fr] gap-14"><div><h2 className="text-[32px] sm:text-[40px] font-black tracking-tight">What we'll hand over</h2></div><div className="grid sm:grid-cols-2 gap-4">{deliverables.map((item, i) => <div key={i} className="rounded-[20px] border border-black/5 p-6 bg-white"><span className="text-teal font-black mr-3">{String(i + 1).padStart(2, "0")}</span><span className="font-semibold">{item}</span></div>)}</div></div></section>}
+        {gallery.length > 0 && <section className="py-20 bg-navy text-white"><div className="max-w-[1200px] mx-auto px-6 lg:px-8"><h2 className="text-[32px] sm:text-[40px] font-black tracking-tight">Examples of the finished work</h2><div className="grid md:grid-cols-2 gap-6 mt-10">{gallery.map((item, i) => { const image = typeof item === "string" ? { url: item } : item; return image.url ? <figure key={i} className="group overflow-hidden rounded-[28px] bg-white/5 border border-white/10"><img src={image.url} alt={image.title || service.title} className="w-full aspect-[4/3] object-cover group-hover:scale-[1.02] transition-transform duration-500" />{(image.title || image.caption) && <figcaption className="p-5">{image.title && <p className="font-bold">{image.title}</p>}{image.caption && <p className="text-white/60 text-sm mt-1">{image.caption}</p>}</figcaption>}</figure> : null })}</div></div></section>}
+        {process.length > 0 && <section className="py-20"><div className="max-w-[1200px] mx-auto px-6 lg:px-8"><h2 className="text-[32px] sm:text-[40px] font-black tracking-tight">How the work comes together</h2><div className="grid md:grid-cols-2 lg:grid-cols-4 gap-5 mt-10">{process.map((step, i) => <div key={i} className="rounded-[24px] bg-gray-50 border border-black/5 p-7"><div className="text-teal font-black text-sm mb-8">{String(i + 1).padStart(2, "0")}</div><h3 className="font-black text-xl">{step.title || "Step"}</h3>{step.description && <p className="text-gray-600 mt-3 leading-relaxed">{step.description}</p>}</div>)}</div></div></section>}
+        {faqs.length > 0 && <section className="py-20 bg-gray-50/70"><div className="max-w-[900px] mx-auto px-6 lg:px-8"><h2 className="text-[32px] sm:text-[40px] font-black tracking-tight mb-10">A few things you may want to know</h2><div className="space-y-3">{faqs.map((faq, i) => <details key={i} className="group bg-white border border-black/5 rounded-[20px] p-6"><summary className="cursor-pointer list-none font-bold flex items-center justify-between gap-4">{faq.question}<ChevronDown className="w-5 h-5 shrink-0 text-gray-400 group-open:rotate-180 transition-transform" /></summary><p className="text-gray-600 leading-relaxed mt-4">{faq.answer}</p></details>)}</div></div></section>}
         <section className="py-24"><div className="max-w-[900px] mx-auto px-6 lg:px-8 text-center"><h2 className="text-[38px] sm:text-[52px] font-black tracking-tight leading-tight">Let&apos;s build something that moves your business forward.</h2><ServiceProjectCTASecondary serviceName={service.title} context={productContext} /></div></section>
       </main>
       <Footer />

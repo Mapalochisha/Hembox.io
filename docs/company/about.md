@@ -2,12 +2,12 @@
 
 ## Who are we?
 
-HEMBOX Tech is a Zambian technology company. We bring together the skills needed to build and support a business's digital presence, from its brand and website to the software and infrastructure behind its operations.
+HEMBOX Tech is a Zambian technology company that helps businesses bring their digital work under one roof. We work across brand identity, websites, software and the infrastructure that keeps those services running.
 
 ## Why do we exist?
 
-Businesses should not have to navigate disconnected providers and tools just to establish and grow online. We exist to make useful, well-built technology more accessible to businesses in Zambia, with solutions that work together and make sense for the people using them.
+Getting a business online often means dealing with separate providers for its brand, website, software and hosting. We want to make that simpler. Our aim is to give Zambian businesses access to technology that is thoughtfully built, works together and solves real problems.
 
 ## What do we do?
 
-We create brand identities, design and develop business websites, build custom applications and digital systems, and provide the domains, hosting and infrastructure that support them. Whether a business needs one service or a more connected solution, we focus on practical work that helps it move forward.
+We design brand identities, build business websites, develop custom applications and digital systems, and provide domains, hosting and supporting infrastructure. Some clients need help with one part of their digital presence; others need several pieces to work together. We can support either, with a focus on practical solutions and clear delivery.

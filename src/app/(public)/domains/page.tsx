@@ -199,11 +199,11 @@ export default function DomainsPage() {
 
           <div className="relative mx-auto max-w-[850px] text-center">
             <h1 className="mt-6 text-4xl font-black tracking-tight sm:text-6xl sm:leading-[1.1]">
-              Find a domain that <span className="text-teal">fits your name.</span>
+              Find a domain name <span className="text-teal">for your business.</span>
             </h1>
 
             <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-slate-600 sm:text-lg">
-              Search once to discover available domain extensions. Enter a name like <strong className="font-semibold text-navy">yourbrand</strong> or a specific domain like <strong className="font-semibold text-navy">yourbrand.com</strong>.
+              Enter a business or project name to check available extensions. You can search for a name like <strong className="font-semibold text-navy">yourbrand</strong> or check a full domain such as <strong className="font-semibold text-navy">yourbrand.com</strong>.
             </p>
 
             <form onSubmit={handleSearch} className="mx-auto mt-8 max-w-2xl text-left">
@@ -285,9 +285,9 @@ export default function DomainsPage() {
         <section className="border-y border-slate-100 bg-slate-50/80 py-14 sm:py-16">
           <div className="mx-auto max-w-[1120px] px-5 sm:px-8">
             <div className="mx-auto mb-9 max-w-2xl text-center">
-              <h2 className="mt-3 text-3xl font-black tracking-tight sm:text-4xl">No guesswork. No hidden surprises.</h2>
+              <h2 className="mt-3 text-3xl font-black tracking-tight sm:text-4xl">Know the costs before you register.</h2>
               <p className="mt-4 text-base leading-7 text-slate-600">
-                Availability is checked with our registrar. Registration and renewal prices come from the HEMBOX domain pricing catalogue.
+                We check availability with our registrar and show registration and renewal prices from the HEMBOX domain catalogue.
               </p>
             </div>
             <div className="grid gap-4 md:grid-cols-3">

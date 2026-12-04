@@ -5,23 +5,23 @@ import { useAgency } from "@/components/providers/agency-provider"
 const steps = [
   {
     number: "01",
-    title: "Discovery & Strategy",
-    description: "We dive deep into your business goals, target audience, and competition to create a winning roadmap.",
+    title: "Understand the work",
+    description: "We start by learning how your business works, who you need to reach and what the project needs to achieve.",
   },
   {
     number: "02",
-    title: "UI/UX Design",
-    description: "Our designers craft intuitive, stunning interfaces that align perfectly with your brand identity.",
+    title: "Plan the experience",
+    description: "We map the key journeys and shape an interface that feels clear, fits your brand and is easy to use.",
   },
   {
     number: "03",
-    title: "Modern Build",
-    description: "We bring designs to life using clean, efficient code that ensures lightning-fast performance.",
+    title: "Build and test",
+    description: "We develop the agreed solution, then test it across the devices and workflows it needs to support.",
   },
   {
     number: "04",
-    title: "Launch & Growth",
-    description: "Your project goes live with full optimization, followed by ongoing support to ensure sustained success.",
+    title: "Launch and support",
+    description: "Once everything is approved, we launch and hand over the work. Ongoing support can be arranged where the project needs it.",
   },
 ]
 
@@ -38,7 +38,7 @@ export function ProcessSection() {
               <span className="text-teal">vision to life.</span>
             </h3>
             <p className="text-gray-400 text-[18px] leading-relaxed mb-8">
-              {about_us_content || "We've refined our workflow a multitude of projects to ensure a smooth, transparent, and results-driven experience for every client."}
+              {about_us_content || "A good project should feel clear from the first conversation to handover. We agree on the scope, keep you involved at key decisions and explain what happens next."}
             </p>
             <div className="flex flex-wrap gap-8">
               <div>
