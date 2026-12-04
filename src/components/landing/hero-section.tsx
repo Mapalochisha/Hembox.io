@@ -50,12 +50,11 @@ export function HeroSection() {
         {/* Left Content */}
         <div className="relative">
           <h1 className="text-[44px] leading-[1.05] sm:text-[56px] lg:text-[68px] xl:text-[76px] font-[900] tracking-[-0.02em] text-navy">
-            Ideas into
-            <span className="block">digital</span>
-            <span className="relative inline-block">
-              impact.
-              <svg className="absolute -bottom-2 left-0 w-full h-3 text-coral" viewBox="0 0 200 12" fill="none">
-                <path d="M2 8c40-6 80-8 120-6 26 1 52 3 76 5" stroke="currentColor" strokeWidth="4" strokeLinecap="round" fill="none"/>
+            Ideas,
+            <span className="relative mt-1 inline-block">
+              Built Better.
+              <svg className="absolute -bottom-2 left-0 w-full h-3 text-coral" viewBox="0 0 280 12" fill="none">
+                <path d="M2 8c56-6 112-8 168-6 36 1 72 3 106 5" stroke="currentColor" strokeWidth="4" strokeLinecap="round" fill="none"/>
               </svg>
             </span>
           </h1>
